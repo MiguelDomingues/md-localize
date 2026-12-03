@@ -258,3 +258,13 @@ Default is unlimited.
 Provide the initial prompt to help the translation.
 Avoid mentioning how the output should be formatted, as the tool will handle that.
 If no file is provided, a default prompt is used.
+
+### Code is not translated by the AI
+
+With the `po-translate` action, the code of a string (inline code in backticks and code blocks) is never sent to the model.
+Before a string is translated each code span is replaced with a placeholder (`{{1}}`, `{{2}}`, ...), and the placeholders are replaced with the original code, backticks included, after the translation.
+The model therefore cannot translate the code, change it or drop its backticks.
+
+- A string that is only code (and punctuation or numbers) is not sent to the model: it is copied as it is.
+- If the model drops, repeats, changes or invents a placeholder, the translation is not used: a warning is logged and the entry stays untranslated.
+- A string that already contains text like `{{1}}` is translated as it is, without masking, so the placeholders cannot be mistaken for the author's text.
